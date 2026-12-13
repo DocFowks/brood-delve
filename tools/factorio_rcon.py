@@ -1636,10 +1636,11 @@ def desync_lines(logs: list[Path]) -> list[str]:
     return out
 
 
-def client_session(exe, cfg, save: Path, label: str, body, locale: str = "") -> None:
+def client_session(exe, cfg, save: Path, label: str, body, locale: str = "", before=None) -> None:
     """Dedicated server + one windowed client connected to it (real multiplayer: the client simulates the same game);
     body(rcon) runs once the player is in. Multiplayer sync check around it: CRC forced before and after the body,
-    then the client must still be connected and no log may mention a desync (else MP_FAILS)."""
+    then the client must still be connected and no log may mention a desync (else MP_FAILS). `before(rcon)` runs on
+    the server before the client joins."""
     client_data = DEV / "client-write-data"
     client_data.mkdir(parents=True, exist_ok=True)
     for old in ("factorio-current.log", "factorio-previous.log"):
@@ -1651,6 +1652,10 @@ def client_session(exe, cfg, save: Path, label: str, body, locale: str = "") -> 
                           + (f"[general]\nlocale={locale}\n" if locale else ""), encoding="utf-8")
     server = Server(exe, cfg, save, label)
     with server as rcon:
+        if before:
+            for _ in range(2):  # the first commands after start-up can be dropped
+                rcon.cmd("/sc rcon.print('ack')")
+            before(rcon)
         client = subprocess.Popen([str(exe), "-c", str(client_cfg), "--mod-directory", str(MODS),
                                    "--mp-connect", f"127.0.0.1:{server.game_port}"],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=client_env())
@@ -1685,6 +1690,32 @@ def client_session(exe, cfg, save: Path, label: str, body, locale: str = "") -> 
     if desync:
         MP_FAILS.append(f"{label}: {desync[:3]}")
     print(f"  multiplayer sync ({label}): {'desync ' + str(desync[:3]) if desync else 'no desync, client still connected'}", flush=True)
+
+
+def scenario_mp_probe(exe, cfg, seed) -> bool:
+    """Self-test of the multiplayer sync check: a global set on the server before the client joins (outside storage) decides
+    whether a rock is created, a CRC is forced; the check must report the desync. Passes when the desync IS detected."""
+    print("== mp-probe (deliberate desync, the sync check must catch it)")
+    fc.ensure_layout(Path(fc.load_env()["FACTORIO_PATH"]), enable_mod=True)
+    save = create_save(exe, cfg, "mp-probe", seed + 53)
+    fails = len(MP_FAILS)
+
+    def before(rcon):
+        # state kept outside storage (the classic multiplayer bug): the client joining later does not have it
+        rcon.cmd("/sc bd_probe_flag = true")
+
+    def body(rcon):
+        print("    server flag:", rcon.cmd("/sc rcon.print(tostring(bd_probe_flag)) if bd_probe_flag then local p = game.players[1].position "
+                 "game.players[1].surface.create_entity({name = 'big-rock', position = {p.x + 5, p.y + 5}}) end").strip())
+        for _ in range(3):
+            rcon.cmd("/sc game.force_crc()")
+            time.sleep(4)
+
+    client_session(exe, cfg, save, "mp-probe", body, before=before)
+    caught = MP_FAILS[fails:]
+    del MP_FAILS[fails:]
+    print(f"  deliberate desync caught: {caught[:1]} -> {'OK' if caught else 'FAIL'}", flush=True)
+    return bool(caught)
 
 
 def scenario_m6a_client(exe, cfg, seed, check) -> None:
@@ -2955,6 +2986,7 @@ def scenario_mp(exe, cfg, seed) -> bool:
                     bosses += 1
                 time.sleep(2)
                 m8("exit_all")
+                rcon.cmd("/sc game.force_crc()")
                 time.sleep(4)
                 rjson(rcon, f"/bd-dev-m7 {'claim' if i % 2 else 'purge'} {lair}")
                 if i % 3 == 0:
@@ -3445,8 +3477,8 @@ def main() -> int:
     runs = {"determinism": scenario_determinism, "existing": scenario_existing, "perf": scenario_perf,
             "dungeon": scenario_dungeon, "capture": scenario_capture,
             "capture-dungeon": scenario_capture_dungeon, "population": scenario_population, "death": scenario_death,
-            "rpg": scenario_rpg, "relics": scenario_relics, "m6a": scenario_m6a, "m6a-client": scenario_m6a_client_only, "m6b": scenario_m6b, "m6b-client": scenario_m6b_client, "m6c": scenario_m6c, "m7": scenario_m7, "m7-client": scenario_m7_client, "m8": scenario_m8, "m8-client": scenario_m8_client, "mp": scenario_mp, "weapons": scenario_weapons, "weapons-perf": scenario_weapons_perf, "weapons-client": scenario_weapons_client}
-    names = [n for n in runs if not n.startswith("capture") and n not in ("death", "rpg", "relics", "m6a", "m6a-client", "m6b", "m6b-client", "m6c", "m7", "m7-client", "m8", "m8-client", "mp", "weapons", "weapons-perf", "weapons-client")] if args.scenario == "all" else args.scenario.split(",")
+            "rpg": scenario_rpg, "relics": scenario_relics, "m6a": scenario_m6a, "m6a-client": scenario_m6a_client_only, "m6b": scenario_m6b, "m6b-client": scenario_m6b_client, "m6c": scenario_m6c, "m7": scenario_m7, "m7-client": scenario_m7_client, "m8": scenario_m8, "m8-client": scenario_m8_client, "mp": scenario_mp, "weapons": scenario_weapons, "weapons-perf": scenario_weapons_perf, "weapons-client": scenario_weapons_client, "mp-probe": scenario_mp_probe}
+    names = [n for n in runs if not n.startswith("capture") and n not in ("death", "rpg", "relics", "m6a", "m6a-client", "m6b", "m6b-client", "m6c", "m7", "m7-client", "m8", "m8-client", "mp", "weapons", "weapons-perf", "weapons-client", "mp-probe")] if args.scenario == "all" else args.scenario.split(",")
     unknown = [n for n in names if n not in runs]
     if unknown:
         print("unknown scenario(s):", unknown, "- known:", sorted(runs), file=sys.stderr)
