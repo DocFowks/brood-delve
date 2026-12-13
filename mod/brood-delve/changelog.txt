@@ -1,0 +1,187 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.2.0
+Date: 2026-12-13
+  Features:
+    - Chimera Rifle: each bullet takes the damage type its target resists least (fire, acid, electric, laser, poison, physical, explosion); after three hits of the same type in a row, the next one switches type. Counters hive-adapted units.
+    - Fang Arc: an electric arc that jumps to up to four more foes (6 tiles, -15% per jump); on water or acid each hit deals 50% more and the arc jumps once more.
+    - Crystalliser: stacks crystal shards on the target (up to 5); at 5 the shards shatter, break an elite's shield and spread 4 shards to the foes around; a foe killed with shards on it bursts on the ground.
+    - Chitin Glaive: a thrown blade that cuts through every foe on its way out and on its way back to the thrower, who catches it (lost if the thrower is gone).
+    - Technologies Hive Armory (Chimera Rifle, Crystalliser, Chitin Glaive) and Arc Weaponry (Fang Arc); each weapon recipe costs a dungeon schematic. Vanilla damage / shooting speed technologies upgrade the four ammo types.
+    - The new weapons and their ammo can drop in dungeons.
+    - Graphics and sounds of our own for the four weapons: item and technology icons, the spinning glaive, the crystal shard marker over stacked foes, shots, arc jumps, shard shatter, glaive throw and catch.
+  Changes:
+    - Storage schema v14 (weapons state).
+---------------------------------------------------------------------------------------------------
+Version: 1.1.0
+Date: 2026-12-13
+  Features:
+    - Monster adornments: elites wear a ring in their affix color and the affix crest; hive-adapted units show the sigil of the damage type they resist; Behemoth Alpha, Acid Queen and Worm Tyrant stand on a turning arena sigil and wear a crown.
+    - Graphics of our own for the Broodmother mound, its egg sacs, the boss pylons and the Corrupted Core base (the vanilla turret head stays on top).
+    - Skins over the vanilla animations (run, attack, death): molten carapace on Behemoth Alpha, acid crust on the Acid Queen; each of them leaves a corpse of its own.
+    - Elite biters and spitters wear chitin plates; the Broodmother's egg sacs hatch broodlings with hive veins.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.1
+Date: 2026-12-13
+  Features:
+    - The mod's own sounds (synthesised, original): level up, rare / epic / legendary relics, puzzle solved, boss intro, lair awakening (heard near the lair), collapse rumble at each collapse warning.
+    - Dungeon ambience: one looping ambience per theme (Fungal Warren, Acid Wastes, Chitin Depths, Crashed Hulk, Ember Rift, Flooded Burrows), played while inside an instance.
+    - Graphics of our own for the Relic Forge (sprite, shadow, glow) and the icons of the Relic Forge, the Portable Fabricator and Catalysed plastic.
+  Changes:
+    - Hive doors are now a retinted vanilla gate that never opens, and the chitin wall a real wall: door and secret-wall rows connect like vanilla walls.
+    - Door and secret-wall rows now stand on the room's border tile and are carried on both sides to the cave edge (void or rock) by wall segments, so they blend with the cave and can no longer be walked around through the edge band.
+    - Hive doors are centered: the same number of wall segments on each side, the gate widening over the extra length so it always stands in front of the corridor.
+    - Storage schema v13 (ambience state per player).
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-13
+  Features:
+    - Event sounds (vanilla utility sounds, no audio file shipped): level up, rare and better relics, puzzle solved, boss awakens, Hall record, Codex tier, Incursion.
+    - Setting bd-confirm-heat now works: with Heat pressures ticked, Descend asks for a second click.
+  Changes:
+    - Release 1.0: full test suite (pure tests, load selftest, server and windowed-client scenarios, one hour of multiplayer without desync).
+    - Lairs stay on nauvis; Space Age and Quality are optional and untested (loot keeps normal quality).
+  Bugfixes:
+    - Removed the duplicate declaration of the bd-relic-base-slots setting (4 to 8).
+    - Developer commands no longer crash a multiplayer server when no free position is found.
+---------------------------------------------------------------------------------------------------
+Version: 0.11.0
+Date: 2026-12-13
+  Features:
+    - Heat (M8): 12 pressures to tick in the lair preview before going down (Swarm, Elite brood, Armored, Darkness, Collapse, No shrine, Enraged boss, Small satchel, No construction, Fragile, Toxic air, Hunting packs). Heat = sum of their costs (0 to 18); loot x(1 + 0.1 Heat), XP x(1 + 0.08 Heat), relic item level +1 every 4 Heat.
+    - Codex (Delver window tab): kills per species with tiers at 25, 100, 500 and 2000 kills, each +2 % damage against that species; pages for the themes, lair affixes and bosses met, with lore.
+    - Hall of Delves (Delver window tab): best Heat cleared per lair; the record is shown in the lair preview.
+    - Hive adaptation (startup setting): damage dealt in dungeons is tallied per type and decays; past a threshold, plain units spawn as variants resisting the dominant type (8 biters and spitters x 7 damage types, tinted).
+    - Lair affix Mirror (tier 5+): the hive is fully adapted at once. Rewards x1.25.
+    - Incursions: raging lairs send a war party at the nearest player military target every bd-incursion-interval-minutes (setting bd-enable-incursions).
+    - Party: players standing near the entrance go down together; the threat budget grows x(1 + 0.6 per extra player).
+    - Hive Speaker keystone unlocked: lair guards ignore you near an entrance, Incursions halved, wellheads give 50 % more Ichor.
+  Changes:
+    - Storage schema v12.
+---------------------------------------------------------------------------------------------------
+Version: 0.10.0
+Date: 2026-12-13
+  Features:
+    - Base-game rewards (M7): chitin, xeno samples, hive cores and schematics drop in dungeons (Harvest talent: more of them).
+    - Cleared lairs: claim them (an Ichor wellhead outpost, fed with upkeep items or it relapses) or purge them (double loot chest, nests destroyed, local evolution lowered, capped permanent force bonuses).
+    - Ichor fluid, hive ore and ichor vents in deep dungeons; chitin walls, acid sprayer (Ichor turret, acid puddles), brood incubator, ichor generator, hive drill, pheromone beacon (absorbs pollution), xeno analyzer (Insight: research progress, capped per hour), Extraction Link (a chest shared with the entrance), bio-modules, acid magazine.
+    - Mutagens (Mutagenesis talent): six capsules (haste, regeneration, carapace, sight, acid walk, oblivion).
+    - Portable fab (talent): a small assembler deployed in a dungeon, packed back on leaving.
+    - Eight technologies with vanilla science packs only; vanilla recipes untouched.
+  Changes:
+    - Storage schema v11. Lair states outpost and purged.
+---------------------------------------------------------------------------------------------------
+Version: 0.9.0
+Date: 2026-12-13
+  Features:
+    - Shrines (M6c): a treasure room may hold a shrine offering three boons (25: common, rare, epic, with synergies); one pick per shrine, lost on leaving or dying.
+    - Deep Delver keystone: one more positive lair affix and a fourth boon card.
+  Changes:
+    - Storage schema v10.
+---------------------------------------------------------------------------------------------------
+Version: 0.8.0
+Date: 2026-12-13
+  Features:
+    - Key rooms and bosses (M6b): locked layouts with puzzles (dials, codes, ambushes), five bosses with phases, signature mechanics and a health bar.
+---------------------------------------------------------------------------------------------------
+Version: 0.7.0
+Date: 2026-12-12
+  Features:
+    - Room archetypes (M6a): each run gives every room a role from its place in the dungeon and the run seed: Swarm hall (doors seal, three waves), Hatchery, Worm pit (cover rocks), Ore vein (mining draws waves), Ichor well (crude oil), Acid lake (a burning ford, or landfill the lake), Gauntlet (mines, flame vents, slow zones), Treasure vault (guarded or trapped), Wreck vault (salvage the wrecks), Secret room (behind a chitin wall only explosives break), Rest nest (heals, ammo cache) and Merchant (paid in coins).
+    - 20 lair affixes, more of them at higher tiers, shown in the lair preview with their reward multipliers: Darkness, Swarming, Armored, Volatile, Regenerating, Acid floor, Toxic air, Collapsing (timer on the HUD), Echoing, Hunting, Corrupted defenses, Overgrown, No construction, Engineer's paradise, Fragile, Bounty, Hoarder, Rich veins, Wide tunnels, Flooded.
+    - Coins in Brood Caches; new elite affixes Blinking and Hoarder; relic affix Filtration (less toxic air damage).
+    - Trapsense talent unlocked: mines and chitin walls marked around you. The Cartographer leaves secret rooms off the map. The Pheromone Mask no longer wakes rooms.
+    - HUD: current room and its hint, lair affixes, collapse timer.
+  Changes:
+    - Storage schema v8. New generation phase "features" (one room per tick).
+---------------------------------------------------------------------------------------------------
+Version: 0.6.0
+Date: 2026-12-12
+  Features:
+    - Relics (M5): four bases (Charm, Sigil, Totem, Core) with an implicit bonus, six rarities (common to legendary, plus hive-touched with stronger affixes and a malus), 17 affixes, item level from the dungeon tier.
+    - Relics drop from Brood Caches (the major cache always gives one, others 20 %) and from elites (8 %), into the satchel, rolled from the run seed.
+    - Relics tab in the Delver window: one slot per base, equip by clicking a slot with a relic in hand. Equipped relics are kept on death; relics in the satchel follow the Echo Cache with their data.
+    - Five sets on epic relics and above (Acid fangs, Hive engine, Swarm eye, Scout's step, Chitin crown), with 2- and 4-piece bonuses.
+    - Relic forge (research "Relic forging"): salvage a relic into resonant dust, or reroll one affix (the cost doubles with each reroll).
+    - Generated icons for talents, Disciplines, sets and the Delver shortcut.
+  Changes:
+    - Storage schema v7. Startup setting "Relic slots" (4 to 8; extra slots take any base).
+    - Satchel, Echo Cache and portal moves keep item data.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.0
+Date: 2026-12-12
+  Features:
+    - RPG core: experience from kills, cleared rooms and cleared dungeons (optional factory xp), levels up to 60, talent points.
+    - Four Disciplines (Vanguard, Artificer, Xenologist, Pathfinder): 28 nodes, 21 active now, keystones exclusive per tree, free respec outside dungeons.
+    - Character stats applied without drift (respawn, respec, surface change, other mods keep their share).
+    - Scripted damage bonuses per player (character, elites, explosions, turrets built in dungeons, companions).
+    - Abilities: Pheromone Mask (SHIFT+M), Charm (SHIFT+C), Recall (SHIFT+H); Drone Swarm, Cartographer, Escape Artist.
+    - Delver window (SHIFT+D or shortcut bar) and HUD; remote interface brood-delve (grant_xp, get_profile).
+  Changes:
+    - Storage schema v6.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.0
+Date: 2026-12-12
+  Features:
+    - Dungeon population (M3): every room gets a threat budget from tier, depth and role, bought as packs of biters, spitters, worms, spawners and (Crashed Hulk) corrupted gun turrets. Enemies appear when a player walks into the room; a room is "cleared" once its population is dead.
+    - Dungeon enemies belong to their own force "bd-brood" (at peace with the vanilla enemies); dungeon surfaces are never peaceful.
+    - Elites: bigger, tinted, x3 health, with a generated name and one affix: shielded, vampiric, splitter, molten or commander.
+    - Brood Caches in treasure rooms (and a major one in the boss room): SHIFT + F, each player rolls their own loot once.
+    - Satchel (SHIFT + G or /bd-satchel): the dungeon loot, secured only when leaving through the portal.
+    - Death in a dungeon leaves an Echo Cache with the character's gear and the satchel (after the bd-death-penalty setting). It stays until its owner takes it back, also in the next run of the same lair. The player respawns at home.
+  Optimisations:
+    - Layout digest: rock names hashed once (the last generation tick of a tier-10 dungeon went from 2.9 ms to under 1.5 ms).
+---------------------------------------------------------------------------------------------------
+Version: 0.3.3
+Date: 2026-12-12
+  Changes:
+    - Entering and leaving a dungeon now go through the light beam: the character is moved when the beam's figure appears (1.35 s), hidden by its flash. Immediate when the effect is off.
+    - The beam is anchored on the character's feet; the exit portal glow sits higher on the ring.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.2
+Date: 2026-12-12
+  Graphics:
+    - Animated effects (pixelfx, 30 fps) on every lair entrance: fireflies, acid and water bubbles, embers, violet shadow flames, ball lightning.
+    - Rising light on the dungeon exit portal, light beam when arriving in or leaving a dungeon.
+    - Effects ready for the hive lock, brood cache, lock opening and cache opening (entities to come).
+    - Switches in prototypes/config/fx.lua.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.1
+Date: 2026-12-12
+  Changes:
+    - Dungeon cave walls: dense ring of indestructible, non-minable rocks (theme-specific) lining every room and corridor.
+    - Vanilla decoratives on the cave edges (dense) and the floor (sparse), per theme.
+    - Brighter dungeons (darkness and minimum brightness raised for every theme).
+    - Floor variation now forms organic blobs that blend with vanilla tile transitions instead of 6x6 squares.
+    - No pool under the exit portal or the arrival point in flooded burrows.
+  Optimizations:
+    - Dungeon tiles are laid out in half chunks and decoratives in their own step: worst tick stays under 1.5 ms.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+Date: 2026-12-12
+  Features:
+    - Lairs lead to procedural dungeons: "Descend" in the lair window generates a dedicated surface (rooms, corridors, caves, loops, a locked path to the boss room and its key), then takes you to the antechamber.
+    - Six themed looks built from vanilla tiles and rocks; dark, quiet underground lighting per theme.
+    - The same lair at the same tier always gives the same dungeon; players descending into a lair already open join that dungeon.
+    - Exit portal in the antechamber (Shift + F next to it) brings you back where you went down.
+    - Empty dungeons close after a delay; players who were offline inside are brought back to the lair when they rejoin.
+    - Settings: maximum simultaneous dungeons, empty dungeon lifetime, generation speed (chunks and entities per tick).
+    - Commands: /bd-exit, and for admins /bd-enter, /bd-instances, /bd-gen-stats.
+  Changes:
+    - Generation is spread over ticks to stay under about 1.5 ms of script time per tick.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 2026-12-12
+  Features:
+    - Lairs appear on Nauvis: one per map region at most, reproducible for a given map, tier from distance and evolution, theme from local terrain.
+    - Lairs are also added to existing saves, away from player structures.
+    - Lairs wake up when charted, gain tiers by absorbing pollution and eventually rage. Guards (vanilla nests and worms) appear when they wake up.
+    - Map tags, coloured light, and a preview window (Shift + F next to the entrance).
+    - Dedicated artwork for the six lair entrances and theme icons on map markers.
+    - Admin commands: /bd-lairs, /bd-lair-state, /bd-lair-feed, /bd-lair-reveal, /bd-lair-tp, /bd-lair-spawn.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-12-12
+  Features:
+    - Project skeleton: settings, English and French locale, interact key, extension registry.
+    - Deterministic hashing and random generator shared by tests and the game.
+    - Event dispatcher, versioned storage with migrations, console commands (/bd-version, /bd-state, /bd-selftest).

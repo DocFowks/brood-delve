@@ -1,0 +1,302 @@
+{
+ "_doc": "pixelfx effects exported as Factorio animations (tools/fx/README.md). k = HR px per native pixelfx px (HR 64 px per tile, drawn at scale 0.5); crop = native box [x0,y0,x1,y1] kept before trimming; period = loop window in s (longer loops are cut to it and cross-faded, default 3 s; output is 30 fps); light: gain, blur (output px), gamma (>1 drops dim broad light), day (alpha of the light also drawn with normal blend, for daylight); color: alpha, blur, or null; feather = border fade in output px; shift in tiles from the entity position to the effect's ground point. color.cut = native alpha below which color pixels are dropped. swap = time (s) at which the effect's own actor appears (pixelfx actorAlphaOf): written to index.lua as swap ticks, where the game teleports the player.",
+ "effects": [
+  {
+   "name": "entrance-fungal_warren",
+   "effect": "weather/fireflies",
+   "seed": 2,
+   "light": {
+    "gain": 1.62,
+    "blur": 4,
+    "day": 0.9
+   },
+   "color": null,
+   "shift": [
+    0,
+    -1.2
+   ],
+   "feather": 50,
+   "k": 3,
+   "crop": [
+    90,
+    80,
+    230,
+    180
+   ]
+  },
+  {
+   "name": "entrance-acid_wastes",
+   "effect": "water/bubbles",
+   "seed": 11,
+   "light": {
+    "gain": 2.0,
+    "blur": 2,
+    "day": 0.5,
+    "gamma": 1.8
+   },
+   "color": {
+    "alpha": 1.0,
+    "blur": 1,
+    "cut": 120
+   },
+   "shift": [
+    0,
+    -0.2
+   ],
+   "k": 3,
+   "options": {
+    "palette": [
+     "#0c1006",
+     "#1e2a0a",
+     "#3a5210",
+     "#5e8418",
+     "#8ab822",
+     "#b8e040",
+     "#e2ff86",
+     "#ffffff"
+    ]
+   },
+   "crop": [
+    0,
+    17,
+    104,
+    112
+   ],
+   "feather": 12
+  },
+  {
+   "name": "entrance-ember_rift",
+   "effect": "fire/campfire",
+   "seed": 3,
+   "light": {
+    "gain": 1.75,
+    "blur": 2,
+    "gamma": 2.2,
+    "day": 0.9
+   },
+   "color": null,
+   "shift": [
+    0,
+    -1.4
+   ],
+   "k": 3
+  },
+  {
+   "name": "entrance-flooded_burrows",
+   "effect": "water/bubbles",
+   "seed": 4,
+   "light": {
+    "gain": 2.0,
+    "blur": 2,
+    "day": 0.5,
+    "gamma": 1.8
+   },
+   "color": {
+    "alpha": 1.0,
+    "blur": 1,
+    "cut": 120
+   },
+   "shift": [
+    0,
+    -0.2
+   ],
+   "k": 3,
+   "crop": [
+    0,
+    17,
+    104,
+    112
+   ],
+   "feather": 12
+  },
+  {
+   "name": "entrance-chitin_depths",
+   "effect": "shadow/shadow-flames",
+   "seed": 4,
+   "light": {
+    "gain": 1.38,
+    "blur": 2,
+    "day": 0.9
+   },
+   "color": {
+    "alpha": 0.6,
+    "blur": 1
+   },
+   "shift": [
+    0,
+    -1.0
+   ],
+   "k": 3
+  },
+  {
+   "name": "entrance-crashed_hulk",
+   "effect": "lightning/ball-lightning",
+   "seed": 9,
+   "light": {
+    "gain": 1.25,
+    "blur": 2,
+    "day": 0.9
+   },
+   "color": null,
+   "shift": [
+    0,
+    -1.2
+   ],
+   "k": 3
+  },
+  {
+   "name": "exit-portal",
+   "effect": "scifi/teleporter-pad",
+   "seed": 26,
+   "options": {
+    "palette": [
+     "#04161c",
+     "#08303a",
+     "#0c5060",
+     "#127890",
+     "#20a8c4",
+     "#60d8ee",
+     "#c0f6ff",
+     "#ffffff"
+    ]
+   },
+   "light": {
+    "gain": 2.0,
+    "blur": 3,
+    "day": 1.0
+   },
+   "color": null,
+   "shift": [
+    0,
+    -0.5
+   ],
+   "k": 3
+  },
+  {
+   "name": "hive-lock",
+   "effect": "scifi/force-field",
+   "seed": 5,
+   "light": {
+    "gain": 1.25,
+    "blur": 3,
+    "day": 0.9
+   },
+   "color": {
+    "alpha": 0.35,
+    "blur": 1
+   },
+   "shift": [
+    0,
+    -0.6
+   ],
+   "k": 3
+  },
+  {
+   "name": "brood-cache",
+   "effect": "pickups/gem-spin",
+   "seed": 6,
+   "options": {
+    "palette": [
+     "#1e1206",
+     "#4a2c08",
+     "#86520c",
+     "#c48412",
+     "#f0b424",
+     "#ffe066",
+     "#fff6c4",
+     "#ffffff"
+    ]
+   },
+   "light": {
+    "gain": 1.5,
+    "blur": 2,
+    "day": 0.9
+   },
+   "color": null,
+   "shift": [
+    0,
+    -0.8
+   ],
+   "k": 2
+  },
+  {
+   "name": "dungeon-arrive",
+   "effect": "spawn/respawn-beam",
+   "seed": 12,
+   "light": {
+    "gain": 1.0,
+    "blur": 3,
+    "day": 0.5
+   },
+   "color": null,
+   "shift": [
+    0,
+    0.1
+   ],
+   "k": 3,
+   "swap": 1.35
+  },
+  {
+   "name": "lock-open",
+   "effect": "arcane/mana-burst",
+   "seed": 9,
+   "light": {
+    "gain": 1.5,
+    "blur": 3,
+    "day": 0.9
+   },
+   "color": {
+    "alpha": 0.6,
+    "blur": 1
+   },
+   "shift": [
+    0,
+    -0.8
+   ],
+   "k": 3
+  },
+  {
+   "name": "cache-open",
+   "effect": "pickups/chest-open",
+   "seed": 3,
+   "light": {
+    "gain": 1.5,
+    "blur": 3,
+    "day": 0.9
+   },
+   "color": null,
+   "shift": [
+    0,
+    -0.8
+   ],
+   "k": 3
+  },
+  {
+   "name": "echo-cache",
+   "effect": "critters/wisp",
+   "seed": 3,
+   "options": {
+    "palette": [
+     "#120a24",
+     "#24124a",
+     "#3c2078",
+     "#5a36a8",
+     "#8a62d8",
+     "#c4a6ff",
+     "#ffffff"
+    ],
+    "hover": 30
+   },
+   "light": {
+    "gain": 1.6,
+    "blur": 2,
+    "day": 0.9
+   },
+   "shift": [
+    0,
+    0
+   ],
+   "k": 2
+  }
+ ]
+}

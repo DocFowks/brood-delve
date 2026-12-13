@@ -1,0 +1,40 @@
+-- Lair affixes (pure data). Drawn per run from the run seed: n = clamp(base + floor(tier / per_tiers), 0, max).
+-- Each: weight, min_tier, incompatible_with = { id = true }, reward_mult, xp_mult, positive (Deep Delver,
+-- M6c), icon (graphics/gui/affixes/<icon>.png), plus its own parameters. `mirror` (M8): the hive's adaptation
+-- at its maximum (prototypes/config/adaptation.lua); dropped when the startup setting bd-enable-adaptation is off.
+return {
+  count = { base = 0, per_tiers = 3, max = 4 },
+  deep_delver = 1,                  -- extra positive affixes when the descending player has Deep Delver
+  affixes = {
+    mirror = { weight = 1, min_tier = 5, reward_mult = 1.25, xp_mult = 1.15 },
+    darkness = { weight = 3, min_tier = 1, reward_mult = 1.1, xp_mult = 1.1, daytime = 0.5, min_brightness = 0.05 },
+    swarming = { weight = 3, min_tier = 1, reward_mult = 1.15, xp_mult = 1.1, budget = 1.4, health = 0.75 },
+    armored = { weight = 2, min_tier = 2, reward_mult = 1.15, xp_mult = 1.15, physical = 0.35 },
+    volatile = { weight = 2, min_tier = 2, reward_mult = 1.1, xp_mult = 1.1, radius = 2.5, damage = { base = 15, per_tier = 8 },
+                 explosion = "explosion" },
+    regenerating = { weight = 2, min_tier = 2, reward_mult = 1.1, xp_mult = 1.1, heal = 0.03, period = 60 },
+    acid_floor = { weight = 2, min_tier = 2, reward_mult = 1.15, xp_mult = 1.1, period = 180,
+                   splash = { "acid-splash-fire-spitter-small", "acid-splash-fire-spitter-medium",
+                              "acid-splash-fire-spitter-big", "acid-splash-fire-spitter-behemoth" }, distance = { 3, 7 } },
+    toxic_air = { weight = 1.5, min_tier = 3, reward_mult = 1.2, xp_mult = 1.15, period = 60,
+                  dps = { base = 2, per_tier = 0.6 }, incompatible_with = { acid_floor = true } },
+    collapsing = { weight = 1.5, min_tier = 2, reward_mult = 1.3, xp_mult = 1.1, minutes = { base = 14, per_tier = -0.5, min = 8 },
+                   warn = { 60, 10 } },
+    echoing = { weight = 2, min_tier = 3, reward_mult = 1.15, xp_mult = 1.15, chance = 0.25 },
+    hunting = { weight = 1.5, min_tier = 2, reward_mult = 1.15, xp_mult = 1.1, period = 1800, packs = 1 },
+    corrupted_defenses = { weight = 1.5, min_tier = 2, reward_mult = 1.15, xp_mult = 1.1, roster = "corrupted", roster_weight = 0.8 },
+    overgrown = { weight = 1.5, min_tier = 1, reward_mult = 1.05, xp_mult = 1.05, trees = { "dead-tree-desert", "dry-tree" },
+                  chance = 0.6 },
+    no_construction = { weight = 1, min_tier = 2, reward_mult = 1.1, xp_mult = 1.5, incompatible_with = { engineers_paradise = true } },
+    engineers_paradise = { weight = 1, min_tier = 2, reward_mult = 1.2, xp_mult = 1.0, positive = true, budget = 1.3,
+                           parts = { { item = "gun-turret", count = { 2, 4 } }, { item = "stone-wall", count = { 20, 40 } },
+                                     { item = "small-electric-pole", count = { 5, 10 } } } },
+    fragile = { weight = 1.5, min_tier = 3, reward_mult = 1.25, xp_mult = 1.15, damage_taken = 0.3 },
+    bounty = { weight = 1.5, min_tier = 1, reward_mult = 1.1, xp_mult = 1.0, positive = true, color = { 1, 0.85, 0.2 } },
+    hoarder = { weight = 1, min_tier = 2, reward_mult = 1.1, xp_mult = 1.0, positive = true, coins = 5 },
+    rich_veins = { weight = 1, min_tier = 1, reward_mult = 1.0, xp_mult = 1.0, positive = true, ore_weight = 3, amount = 2 },
+    wide_tunnels = { weight = 1, min_tier = 1, reward_mult = 1.0, xp_mult = 1.0, positive = true, width = { 6, 8 } },
+    flooded = { weight = 1.5, min_tier = 1, reward_mult = 1.05, xp_mult = 1.05, tile = "water-shallow", puddles = { 2, 5 },
+                radius = { 3, 6 }, incompatible_with = { acid_floor = true } },
+  },
+}

@@ -1,0 +1,78 @@
+name: Release
+
+# Push a tag vX.Y.Z (matching mod/brood-delve/info.json) -> builds the mod zip and the Steam installer,
+# creates the GitHub Release (or updates its assets) and attaches both files.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)build, e.g. v1.1.0"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check tag matches info.json
+        run: |
+          version=$(python -c "import json;print(json.load(open('mod/brood-delve/info.json',encoding='utf-8'))['version'])")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match info.json version $version"
+            exit 1
+          fi
+
+      # package_mod.py and build_installer.py use the standard library only: no venv needed in CI.
+      # Optional repo variable PACKAGE_EXCLUDES: space-separated globs passed as --exclude (assets not wired yet).
+      - name: Build mod zip
+        run: |
+          args=()
+          for g in ${{ vars.PACKAGE_EXCLUDES }}; do args+=(--exclude "$g"); done
+          python tools/package_mod.py "${args[@]}"
+
+      - name: Build installer
+        run: python tools/build_installer.py
+
+      - name: Release notes from changelog
+        run: |
+          python - <<'EOF'
+          import os, re
+          text = open("mod/brood-delve/changelog.txt", encoding="utf-8").read()
+          blocks = re.split(r"^-{20,}\s*$", text, flags=re.M)
+          version = os.environ["VERSION"]
+          block = next((b for b in blocks if re.search(rf"^Version: {re.escape(version)}\s*$", b, re.M)), "")
+          body = "\n".join(l[2:] if l.startswith("  ") else l for l in block.strip().splitlines()[2:])
+          install = ("**Installation (Factorio Steam, Windows)** : télécharger `brood-delve-installer.zip`, "
+                     "tout extraire, quitter Factorio, lancer `install-brood-delve.bat`.\n"
+                     f"Autres versions : copier `brood-delve_{version}.zip` dans le dossier `mods`.\n\n")
+          open("release-notes.md", "w", encoding="utf-8").write(install + body + "\n")
+          EOF
+
+      - name: Create or update the release
+        run: |
+          files=("dist/brood-delve_${VERSION}.zip" "dist/brood-delve-installer.zip")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${files[@]}" --clobber
+          else
+            gh release create "$TAG" "${files[@]}" --title "Brood Delve ${VERSION}" --notes-file release-notes.md --verify-tag
+          fi

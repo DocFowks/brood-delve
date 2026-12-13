@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brood Delve — mod RPG à donjons pour Factorio</title>
+<meta name="description" content="Brood Delve : tanières vivantes, donjons procéduraux, boss, élites et reliques pour Factorio 2.1.">
+<meta property="og:title" content="Brood Delve — mod RPG à donjons pour Factorio">
+<meta property="og:description" content="Descendez dans les tanières des biters : donjons procéduraux, boss, élites, reliques.">
+<meta property="og:image" content="img/hero-worm-tyrant.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="img/hero-worm-tyrant.jpg" alt="Le Ver tyran couronné sur son sigil d'arène, entouré de biters élites" fetchpriority="high">
+  <div class="hero-text">
+    <p class="kicker">Mod pour Factorio 2.1 · jeu de base</p>
+    <h1>Brood Delve</h1>
+    <p class="lede">Les nids ne se contentent plus d'attaquer votre usine. Ils s'enfoncent sous terre — et vous descendez les chercher.</p>
+    <div class="cta">
+      <a class="download" href="https://github.com/{{REPO}}/releases/latest/download/brood-delve-installer.zip">
+        Télécharger l'installeur <span>(Steam)</span>
+      </a>
+      <p class="meta">Version {{VERSION}} · Windows · <a href="https://github.com/{{REPO}}/releases/latest">notes de version</a></p>
+    </div>
+  </div>
+  <div class="gauge" aria-hidden="true"><span>0 m</span></div>
+</header>
+
+<main class="descent">
+  <section class="layer" data-depth="−40 m">
+    <figure><img src="img/lair-night.jpg" alt="Une tanière éveillée, la nuit, au milieu des nids" loading="lazy"></figure>
+    <div class="copy">
+      <h2>Tanières</h2>
+      <p>Des tanières vivantes poussent parmi les nids de Nauvis. Elles s'éveillent, enragent, et finissent par lancer des incursions contre vos défenses. Avant de descendre, cochez des pressions de Chaleur : plus de risques, plus de butin.</p>
+    </div>
+  </section>
+
+  <section class="layer" data-depth="−120 m">
+    <figure><img src="img/dungeon-room.jpg" alt="Une salle de donjon peuplée de biters adaptés et d'un Meneur" loading="lazy"></figure>
+    <div class="copy">
+      <h2>Donjons procéduraux</h2>
+      <p>Six thèmes — Garenne fongique, Désert d'acide, Profondeurs de chitine, Épave échouée, Faille de braises, Terriers inondés — générés à chaque descente. Portes de ruche, murs secrets, énigmes, sanctuaires, marchand. Et la ruche s'adapte : les unités résistent au type de dégâts que vous utilisez le plus.</p>
+    </div>
+  </section>
+
+  <section class="layer" data-depth="−260 m">
+    <figure><img src="img/elites.jpg" alt="Élites en plaques de chitine et rejetons de la Matriarche" loading="lazy"></figure>
+    <div class="copy">
+      <h2>Élites</h2>
+      <p>Les élites portent un anneau à la couleur de leur affixe — Ardent, Scissipare, Blindé, Vampirique, Meneur — et des plaques de chitine. Chacun a un nom, et une raison de ne pas mourir facilement.</p>
+    </div>
+  </section>
+
+  <section class="layer" data-depth="−400 m">
+    <figure><img src="img/boss-acid-queen.jpg" alt="La Reine acide en attaque au milieu de sa couvée" loading="lazy"></figure>
+    <div class="copy">
+      <h2>Boss</h2>
+      <p>Matriarche, Béhémoth alpha, Reine acide, Ver tyran, Noyau corrompu : au fond de chaque tanière, un boss avec ses propres graphismes, ses peaux d'attaque et de mort, son arène.</p>
+    </div>
+  </section>
+
+  <section class="layer" data-depth="retour">
+    <figure><img src="img/relics.jpg" alt="Fenêtre Delver, onglet Reliques : quatre reliques équipées et un ensemble" loading="lazy"></figure>
+    <div class="copy">
+      <h2>Reliques</h2>
+      <p>Remontez avec des reliques — charmes, sceaux, totems, noyaux — et leurs ensembles. Votre personnage gagne des niveaux, des disciplines, un Codex des espèces. Votre usine gagne de la chitine, de l'ichor, des schémas et de nouveaux bâtiments.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="install">
+  <h2>Installer</h2>
+  <ol>
+    <li>Téléchargez <a href="https://github.com/{{REPO}}/releases/latest/download/brood-delve-installer.zip">l'installeur</a> et extrayez tout le zip.</li>
+    <li>Quittez Factorio, puis double-cliquez sur <code>install-brood-delve.bat</code>.</li>
+    <li>Le script trouve Factorio via Steam, copie le mod dans <code>%APPDATA%\Factorio\mods</code>, retire les anciennes versions et active le mod.</li>
+  </ol>
+  <p class="manual">Autre version que Steam : prenez <code>brood-delve_{{VERSION}}.zip</code> dans la <a href="https://github.com/{{REPO}}/releases/latest">dernière release</a>, copiez-le dans votre dossier <code>mods</code> et activez-le dans Menu › Mods. Space Age et Quality sont optionnels et non testés.</p>
+  <p class="links"><a href="https://github.com/{{REPO}}">Code source</a> · <a href="https://github.com/{{REPO}}/releases">Toutes les versions</a> · <a href="https://github.com/{{REPO}}/issues">Signaler un problème</a></p>
+</footer>
+
+</body>
+</html>

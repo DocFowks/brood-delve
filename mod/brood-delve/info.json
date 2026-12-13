@@ -1,0 +1,13 @@
+{
+  "name": "brood-delve",
+  "version": "1.2.0",
+  "title": "Brood Delve",
+  "author": "Fowks",
+  "factorio_version": "2.1",
+  "description": "RPG layer for Factorio: living lairs that lead to procedural dungeons, rewards for both the factory and your character.",
+  "dependencies": [
+    "base >= 2.1.0",
+    "? space-age",
+    "? quality"
+  ]
+}

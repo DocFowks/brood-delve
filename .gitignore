@@ -1,0 +1,31 @@
+# Local dev state: venv, isolated Factorio config, saves, logs, inbox of generated art
+.dev/
+# Build outputs
+dist/
+_site/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+# Factorio / logs / saves
+*.log
+saves/
+*.dat
+# Secrets and machine-local settings (use ${ENV_VAR})
+.env
+.env.*
+*.env
+*.pem
+*.key
+credentials*.json
+# Kept local (decided 2026-12-13): design docs, prompts, agent memory
+docs/
+.claude/
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

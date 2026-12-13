@@ -1,0 +1,88 @@
+-- Relics (pure data, data and control stage). Effects use the talent format of config/talents.lua:
+-- { type = mod (character_* modifier) | dmg (scripted damage key) | val (named value) | flag, mod/key }.
+return {
+  schema = 1,                          -- tags.v
+  tag = "bd_relic",                    -- item tag holding the relic table
+  dust = "bd-resonant-dust",
+  forge = "bd-relic-forge",
+  ilvl_step = 0.15,                    -- value scale = 1 + ilvl_step * (ilvl - 1)
+  bases = {                            -- slot order in the Relics tab
+    { id = "charm", item = "bd-relic-charm", implicit = { type = "mod", mod = "character_health_bonus", v = 20, int = true } },
+    { id = "sigil", item = "bd-relic-sigil", implicit = { type = "dmg", key = "all", v = 0.04 } },
+    { id = "totem", item = "bd-relic-totem", implicit = { type = "dmg", key = "companion", v = 0.10 } },
+    { id = "core", item = "bd-relic-core", implicit = { type = "dmg", key = "turret", v = 0.06 } },
+  },
+  base_slots = 4,                      -- startup setting bd-relic-base-slots above this adds free slots
+  rarities = {                         -- weights interpolated from tier 1 (w1) to tier 10 (w10)
+    { id = "common", affixes = 1, w1 = 60, w10 = 20, color = { 0.75, 0.75, 0.75 }, salvage = 1, reroll = 1 },
+    { id = "uncommon", affixes = 2, w1 = 28, w10 = 30, color = { 0.35, 0.85, 0.35 }, salvage = 2, reroll = 2 },
+    { id = "rare", affixes = 3, w1 = 10, w10 = 28, color = { 0.35, 0.6, 1 }, salvage = 4, reroll = 3 },
+    { id = "epic", affixes = 4, w1 = 2, w10 = 15, color = { 0.75, 0.4, 1 }, salvage = 8, reroll = 5, set_chance = 0.35 },
+    { id = "legendary", affixes = 5, w1 = 0, w10 = 5, color = { 1, 0.6, 0.15 }, salvage = 16, reroll = 8, set_chance = 0.35 },
+    { id = "hive_touched", affixes = 4, w1 = 0, w10 = 2, color = { 1, 0.25, 0.25 }, salvage = 12, reroll = 6,
+      set_chance = 0.35, mult = 1.5, malus = true },
+  },
+  -- kind: prefix | suffix (at most ceil(n / 2) of each). bias: extra weight on a base.
+  affixes = {
+    { id = "vitality", kind = "prefix", min = 15, max = 40, int = true, bias = { charm = 3 },
+      effects = { { type = "mod", mod = "character_health_bonus" } } },
+    { id = "ferocity", kind = "prefix", min = 0.03, max = 0.08, bias = { sigil = 3 },
+      effects = { { type = "dmg", key = "all" } } },
+    { id = "warding", kind = "prefix", min = 0.02, max = 0.05, bias = { charm = 2 },
+      effects = { { type = "val", key = "damage_reduction" } } },
+    { id = "engineering", kind = "prefix", min = 0.04, max = 0.10, bias = { core = 3 },
+      effects = { { type = "dmg", key = "turret" } } },
+    { id = "packleader", kind = "prefix", min = 0.08, max = 0.20, bias = { totem = 3 },
+      effects = { { type = "dmg", key = "companion" } } },
+    { id = "swiftness", kind = "prefix", min = 0.02, max = 0.06,
+      effects = { { type = "mod", mod = "character_running_speed_modifier" } } },
+    { id = "fortune", kind = "prefix", min = 0.03, max = 0.08,
+      effects = { { type = "val", key = "loot_mult" } } },
+    { id = "insight", kind = "prefix", min = 0.03, max = 0.08,
+      effects = { { type = "val", key = "xp_mult" } } },
+    { id = "slayer", kind = "suffix", min = 0.05, max = 0.12, bias = { sigil = 2 },
+      effects = { { type = "dmg", key = "elite" } } },
+    { id = "blasting", kind = "suffix", min = 0.05, max = 0.12, bias = { core = 1 },
+      effects = { { type = "dmg", key = "explosion" } } },
+    { id = "leech", kind = "suffix", min = 0.005, max = 0.015, bias = { charm = 2 },
+      effects = { { type = "val", key = "kill_heal" } } },
+    { id = "tinkering", kind = "suffix", min = 0.05, max = 0.15, bias = { core = 2 },
+      effects = { { type = "mod", mod = "character_crafting_speed_modifier" } } },
+    { id = "reach", kind = "suffix", min = 1, max = 3, int = true, bias = { core = 1 },
+      effects = { { type = "mod", mod = "character_reach_distance_bonus" }, { type = "mod", mod = "character_build_distance_bonus" } } },
+    { id = "musk", kind = "suffix", min = 0.05, max = 0.15, bias = { totem = 2 },
+      effects = { { type = "val", key = "mask_mult" } } },
+    { id = "pockets", kind = "suffix", min = 1, max = 4, int = true,
+      effects = { { type = "mod", mod = "character_inventory_slots_bonus" } } },
+    { id = "hoarding", kind = "suffix", min = 2, max = 6, int = true,
+      effects = { { type = "val", key = "satchel_slots" } } },
+    { id = "magnetism", kind = "suffix", min = 1, max = 2, int = true,
+      effects = { { type = "mod", mod = "character_item_pickup_distance_bonus" }, { type = "mod", mod = "character_loot_pickup_distance_bonus" } } },
+    { id = "filtration", kind = "suffix", min = 0.15, max = 0.40, bias = { charm = 2 },
+      effects = { { type = "val", key = "toxic_resist" } } },
+  },
+  maluses = {                          -- hive_touched only
+    { id = "frailty", min = 0.10, max = 0.20, effects = { { type = "val", key = "damage_taken" } } },
+    { id = "sluggish", min = -0.10, max = -0.05, effects = { { type = "mod", mod = "character_running_speed_modifier" } } },
+  },
+  sets = {                             -- emblem graphics/gui/sets/set-<n>.png
+    { id = "acid_fangs", emblem = 1,
+      [2] = { { type = "dmg", key = "all", v = 0.10 } }, [4] = { { type = "val", key = "kill_heal", v = 0.03 } } },
+    { id = "hive_engine", emblem = 2,
+      [2] = { { type = "dmg", key = "turret", v = 0.15 } },
+      [4] = { { type = "mod", mod = "character_crafting_speed_modifier", v = 0.20 }, { type = "val", key = "drones_bonus", v = 1 },
+              { type = "mod", mod = "character_maximum_following_robot_count_bonus", v = 1 } } },
+    { id = "swarm_eye", emblem = 3,
+      [2] = { { type = "val", key = "companions", v = 1 } }, [4] = { { type = "dmg", key = "companion", v = 0.5 } } },
+    { id = "scout_step", emblem = 4,
+      [2] = { { type = "mod", mod = "character_running_speed_modifier", v = 0.10 } }, [4] = { { type = "flag", key = "recall_refresh" } } },
+    { id = "chitin_crown", emblem = 5,
+      [2] = { { type = "dmg", key = "elite", v = 0.20 } }, [4] = { { type = "val", key = "damage_reduction", v = 0.15 } } },
+  },
+  damage_reduction_cap = 0.5,
+  drops = { generic_cache = 0.20, major_cache = 1, elite = 0.08 },
+  name_syllables = { "vra", "kh", "tor", "zel", "mor", "ith", "ska", "ruun", "dra", "vel", "oth", "kai",
+                     "nyx", "ur", "gal", "shi", "bra", "ek", "sol", "thar" },
+  dust_value_step = 0.2,               -- salvage = rarity.salvage * (1 + step * (ilvl - 1)), floored
+  reroll_step = 0.1,                   -- reroll = ceil(rarity.reroll * (1 + step * (ilvl - 1))) * 2 ^ rerolls
+}
